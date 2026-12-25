@@ -1,0 +1,6 @@
+{
+  "name": "Fuchs und Gänse",
+  "description": "Traditional medieval German Fox and Geese strategy board game with handcrafted wood aesthetics, 13- or 17-geese setups, multi-jump captures, smart AI, and English/German support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

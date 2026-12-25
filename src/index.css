@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+    --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #1b130e;
+    color: #f2e6d5;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle dark walnut tabletop texture using pure CSS gradients (zero external assets) */
+.wood-table-bg {
+  background-color: #1a120d;
+  background-image:
+    radial-gradient(ellipse 85% 70% at 50% 38%, rgba(74, 46, 26, 0.36) 0%, rgba(26, 18, 13, 0.85) 70%, rgba(15, 10, 7, 1) 100%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 224, 178, 0.015) 0px,
+      rgba(255, 224, 178, 0.015) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    repeating-linear-gradient(
+      88deg,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0.16) 3px,
+      transparent 3px,
+      transparent 19px
+    );
+}
+
+/* Smooth GPU-composited piece gliding */
+.piece-glide {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease-out;
+  will-change: transform, opacity;
+}
+
+.piece-captured {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Gentle breathing highlight on valid target sockets */
+@keyframes socketPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.socket-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: socketPulse 1.7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece-glide {
+    transition-duration: 1ms;
+  }
+  .socket-glow {
+    animation: none;
+    opacity: 0.95;
+  }
+}
